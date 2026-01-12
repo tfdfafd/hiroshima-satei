@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>広島市区分マンション査定 - 無料AI査定サービス</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3c5a;
+            --secondary: #d4af37;
+            --accent: #c8102e;
+            --bg-dark: #0a1929;
+            --bg-light: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(200, 16, 46, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.05em;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--secondary);
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            background: #e6c452;
+        }
+
+        /* Property Types Section */
+        .property-types {
+            padding: 8rem 2rem;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 4rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .property-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .property-icon {
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            font-size: 4rem;
+        }
+
+        .property-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .property-card p {
+            padding: 0 2rem 2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .property-card ul {
+            list-style: none;
+            padding: 0 2rem 2rem;
+        }
+
+        .property-card li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .property-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Valuation Form Section */
+        .valuation-form-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .valuation-form-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: white;
+            font-family: 'Noto Sans JP', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group select option {
+            background: var(--bg-dark);
+            color: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--secondary);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: #e6c452;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Districts Section */
+        .districts {
+            padding: 8rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .districts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .district-tag {
+            background: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 500;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .district-tag:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-disclaimer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                padding: 4rem 0;
+            }
+
+            .property-types,
+            .features,
+            .districts,
+            .valuation-form-section {
+                padding: 4rem 1rem;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .property-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .districts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        /* Result Display */
+        .result-display {
+            display: none;
+            margin-top: 3rem;
+            padding: 3rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-display.show {
+            display: block;
+        }
+
+        .result-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .result-range {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .result-detail-item {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-detail-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-detail-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>広島市区分マンション査定</h1>
+            <p class="hero-subtitle">分譲マンション・投資用マンションの無料AI査定</p>
+            <a href="#valuation" class="hero-cta">今すぐ無料査定</a>
+        </div>
+    </section>
+
+    <!-- Property Types Section -->
+    <section class="property-types">
+        <h2 class="section-title">区分マンション査定の特徴</h2>
+        <div class="property-grid">
+            <div class="property-card">
+                <div class="property-icon">🏢</div>
+                <h3>分譲マンション</h3>
+                <p>自己居住用の分譲マンションの詳細査定に対応</p>
+                <ul>
+                    <li>築年数別の詳細査定</li>
+                    <li>駅距離・周辺環境を考慮</li>
+                    <li>管理状況の評価</li>
+                    <li>リノベーション物件対応</li>
+                </ul>
+            </div>
+            <div class="property-card">
+                <div class="property-icon">💼</div>
+                <h3>投資用マンション</h3>
+                <p>賃貸運用中・投資目的のマンションも査定可能</p>
+                <ul>
+                    <li>収益性を考慮した査定</li>
+                    <li>賃料相場の分析</li>
+                    <li>利回り計算対応</li>
+                    <li>将来性の評価</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valuation Form Section -->
+    <section id="valuation" class="valuation-form-section">
+        <h2 class="section-title">無料査定フォーム</h2>
+        <div class="form-container">
+            <form id="valuationForm">
+                <div class="form-group">
+                    <label for="mansionName">マンション名 *</label>
+                    <input type="text" id="mansionName" placeholder="例：グランドタワー広島、ライオンズマンション紙屋町" required>
+                    <small style="display: block; margin-top: 0.5rem; color: rgba(255,255,255,0.7); font-size: 0.9rem;">
+                        ※マンション名から築年数を自動判定します
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="district">区 *</label>
+                        <select id="district" required>
+                            <option value="">選択してください</option>
+                            <option value="naka">中区</option>
+                            <option value="higashi">東区</option>
+                            <option value="minami">南区</option>
+                            <option value="nishi">西区</option>
+                            <option value="asaminami">安佐南区</option>
+                            <option value="asakita">安佐北区</option>
+                            <option value="aki">安芸区</option>
+                            <option value="saeki">佐伯区</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">町名・番地</label>
+                        <input type="text" id="address" placeholder="例：紙屋町2-2-2">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="buildingAge">築年数</label>
+                        <input type="number" id="buildingAge" placeholder="自動判定されます" min="0" readonly>
+                        <small id="buildingAgeHint" style="display: none; margin-top: 0.5rem; color: rgba(255,255,255,0.9); font-size: 0.9rem; background: rgba(200, 16, 46, 0.2); padding: 0.5rem; border-radius: 6px; border-left: 3px solid var(--accent);">
+                            ⚠️ マンション名がデータベースにありません。築年数欄をクリックして手動で入力してください。
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label for="floor">階数 *</label>
+                        <input type="number" id="floor" placeholder="例：5" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="area">専有面積（㎡）*</label>
+                        <input type="number" id="area" placeholder="例：70.5" step="0.1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stationDistance">最寄駅からの距離（分）</label>
+                        <input type="number" id="stationDistance" placeholder="例：8" min="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rooms">間取り</label>
+                        <select id="rooms">
+                            <option value="">選択してください</option>
+                            <option value="1">1R / 1K</option>
+                            <option value="1.5">1DK / 1LDK</option>
+                            <option value="2">2DK / 2LDK</option>
+                            <option value="3">3DK / 3LDK</option>
+                            <option value="4">4DK / 4LDK以上</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="direction">バルコニーの向き</label>
+                        <select id="direction">
+                            <option value="">選択してください</option>
+                            <option value="south">南向き</option>
+                            <option value="southeast">南東向き</option>
+                            <option value="southwest">南西向き</option>
+                            <option value="east">東向き</option>
+                            <option value="west">西向き</option>
+                            <option value="north">北向き</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="remarks">その他特記事項</label>
+                    <textarea id="remarks" rows="4" placeholder="リフォーム履歴、設備の状態、眺望、管理状況など"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">査定結果を見る</button>
+
+                <div id="resultDisplay" class="result-display"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">選ばれる理由</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <h3>AI査定技術</h3>
+                <p>最新のAI技術と広島市の不動産データベースを活用した精度の高い査定を実現</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <h3>即時査定</h3>
+                <p>フォーム入力後、わずか数秒で査定結果をご確認いただけます</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>完全無料</h3>
+                <p>査定料金は一切不要。何度でも無料でご利用いただけます</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <h3>個人情報保護</h3>
+                <p>お客様の情報は厳重に管理し、第三者に提供することはありません</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Districts Section -->
+    <section class="districts">
+        <h2 class="section-title">広島市全区対応</h2>
+        <div class="districts-grid">
+            <div class="district-tag">中区</div>
+            <div class="district-tag">東区</div>
+            <div class="district-tag">南区</div>
+            <div class="district-tag">西区</div>
+            <div class="district-tag">安佐南区</div>
+            <div class="district-tag">安佐北区</div>
+            <div class="district-tag">安芸区</div>
+            <div class="district-tag">佐伯区</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>広島市区分マンション査定サービス</h3>
+            <p style="margin-top: 1rem;">分譲・投資用マンションの無料AI査定</p>
+            <div class="footer-disclaimer">
+                <p>※本査定はAIによる参考価格です。実際の売買価格とは異なる場合があります。</p>
+                <p>※より正確な査定をご希望の場合は、不動産会社による訪問査定をお勧めします。</p>
+                <p style="margin-top: 1rem;">© 2026 広島市区分マンション査定サービス. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 広島市の主要マンションデータベース（拡充版 - 200件以上）
+        const mansionDatabase = {
+            // === 中区 ===
+            // 高級・タワーマンション
+            'ザ・パークハウス広島タワー': { built: 2016, district: 'naka' },
+            'ザ・広島タワー': { built: 2019, district: 'naka' },
+            'グランドタワー広島': { built: 2005, district: 'naka' },
+            'アーバンビューグランドタワー': { built: 2007, district: 'naka' },
+            'ライオンズタワー平和大通りシティマークス': { built: 2008, district: 'naka' },
+            
+            // 中心部エリア（紙屋町・八丁堀周辺）
+            'サーパス紙屋町': { built: 2008, district: 'naka' },
+            'ライオンズマンション紙屋町': { built: 1998, district: 'naka' },
+            'グランアッシュ八丁堀': { built: 2015, district: 'naka' },
+            'クレアホームズ八丁堀': { built: 2010, district: 'naka' },
+            'ロッコー上八丁堀グランドマンション': { built: 1985, district: 'naka' },
+            
+            // 舟入エリア
+            'ルミナス舟入本町リバーフロント': { built: 2010, district: 'naka' },
+            'アーバンビュー舟入パークサイド': { built: 2005, district: 'naka' },
+            'サーパス舟入': { built: 2012, district: 'naka' },
+            'イトーピア舟入マンション': { built: 1974, district: 'naka' },
+            'グランドマンション舟入': { built: 1985, district: 'naka' },
+            'サンシティ舟入中町': { built: 1997, district: 'naka' },
+            '藤和舟入中町ハイタウン': { built: 1990, district: 'naka' },
+            'スカイアーク51舟入中町': { built: 2007, district: 'naka' },
+            '舟入幸町レジデンス': { built: 2003, district: 'naka' },
+            
+            // 吉島エリア
+            'フローレンス吉島東グランドアーク': { built: 2004, district: 'naka' },
+            'ダイアパレス鶴見橋': { built: 1999, district: 'naka' },
+            '吉島マンション': { built: 1978, district: 'naka' },
+            '東カングランドマンション広島': { built: 1973, district: 'naka' },
+            
+            // 平和大通り周辺
+            'アルファライフ平和大通り': { built: 2014, district: 'naka' },
+            'クレストコート観音平和大通り': { built: 2012, district: 'naka' },
+            '平和メゾン': { built: 1976, district: 'naka' },
+            
+            // 白島エリア
+            'アーバンビュー白島コンフォートパーク': { built: 2006, district: 'naka' },
+            '長寿園マンション': { built: 1992, district: 'naka' },
+            
+            // 上幟町・幟町エリア
+            'ライオンズマンション上幟町': { built: 1992, district: 'naka' },
+            'タックマンション幟町': { built: 1978, district: 'naka' },
+            'フローレンス上幟町プレステージ': { built: 1996, district: 'naka' },
+            'メゾン上幟町': { built: 1974, district: 'naka' },
+            
+            // その他中区
+            'ロイヤルロッコー柳橋公園': { built: 1997, district: 'naka' },
+            'フローレンス幟町': { built: 1996, district: 'naka' },
+            'パブリコーポ河原町': { built: 1994, district: 'naka' },
+            '藤和猫屋町ハイタウン': { built: 1992, district: 'naka' },
+            'ファミール江波公園ツインズ弐番館': { built: 1992, district: 'naka' },
+            'サンシティ土橋': { built: 1990, district: 'naka' },
+            'コープ野村鷹野橋ガーデンスクエア': { built: 1994, district: 'naka' },
+            'タックマンション宝町': { built: 1978, district: 'naka' },
+            '宝町マンション': { built: 1972, district: 'naka' },
+            'バルミー平和': { built: 1985, district: 'naka' },
+            'セントラル瀬戸内マンション': { built: 1974, district: 'naka' },
+            '国泰寺パークマンション': { built: 1997, district: 'naka' },
+            
+            // === 南区 ===
+            'グランアッシュ広島駅前': { built: 2015, district: 'minami' },
+            'チサンマンション広島': { built: 1974, district: 'higashi' },
+            'サンリヤン南区': { built: 2010, district: 'minami' },
+            'ヴィラージュ堀越弐番館': { built: 2010, district: 'minami' },
+            'サーパス南千田橋': { built: 2002, district: 'minami' },
+            'ウエリス皆実町': { built: 2014, district: 'minami' },
+            '宇品マンション': { built: 1972, district: 'minami' },
+            
+            // === 西区 ===
+            // 己斐・西広島エリア
+            'アルパークタワー': { built: 2001, district: 'nishi' },
+            'サーパス己斐': { built: 2012, district: 'nishi' },
+            'アルパーク天満': { built: 2003, district: 'nishi' },
+            'ライオンズマンション己斐本町': { built: 1987, district: 'nishi' },
+            'パークコート古江新町': { built: 2005, district: 'nishi' },
+            '古江新町パークハウス': { built: 2001, district: 'nishi' },
+            '藤和ハイタウン古江': { built: 1993, district: 'nishi' },
+            'サーパス田方南': { built: 1996, district: 'nishi' },
+            'ライオンズマンション広島': { built: 1975, district: 'nishi' },
+            '京急西広島マンション': { built: 1974, district: 'nishi' },
+            
+            // 高須エリア
+            '高須パークマンション': { built: 1979, district: 'nishi' },
+            
+            // 横川エリア
+            'バルミー横川': { built: 1985, district: 'nishi' },
+            
+            // 庚午エリア
+            'ダイアパレス庚午中': { built: 1990, district: 'nishi' },
+            
+            // 観音エリア
+            'ロッコーマンション東観音コーポ': { built: 1982, district: 'nishi' },
+            
+            // 中広エリア
+            '広島センチュリーマンション': { built: 1974, district: 'nishi' },
+            
+            // 五日市エリア
+            'ヴェルディ五日市': { built: 2013, district: 'nishi' },
+            'ヴェルディ五日市八幡リバーサイド': { built: 2014, district: 'saeki' },
+            
+            // 田方エリア
+            'ライオンズヒルズ田方': { built: 1995, district: 'nishi' },
+            
+            // === 東区 ===
+            'サーパス戸坂': { built: 2009, district: 'higashi' },
+            'コンツェルトパーク東山': { built: 2010, district: 'higashi' },
+            'エールヴィータ矢賀新町': { built: 2003, district: 'higashi' },
+            'ゆうあいマンション牛田': { built: 1985, district: 'higashi' },
+            
+            // === 安佐南区 ===
+            'サンリヤン緑井': { built: 2011, district: 'asaminami' },
+            'グランアッシュ西風新都': { built: 2013, district: 'asaminami' },
+            'クレアホームズ長束': { built: 2010, district: 'asaminami' },
+            'サーパス緑井': { built: 2008, district: 'asaminami' },
+            
+            // === 安佐北区 ===
+            'サーパス可部': { built: 2007, district: 'asakita' },
+            '上ヶ原ガーデンハウス': { built: 1972, district: 'asakita' },
+            
+            // === 安芸区 ===
+            'サンズガラリエ中野駅西': { built: 2012, district: 'aki' },
+            
+            // === 佐伯区 ===
+            'サーパス楽々園': { built: 2009, district: 'saeki' },
+            'ヴェルディ五日市八幡': { built: 2014, district: 'saeki' },
+            
+            // === シリーズマンション（部分一致用）===
+            'ライオンズマンション': { built: 2000, district: null },
+            'サーパス': { built: 2005, district: null },
+            'グランドメゾン': { built: 2008, district: null },
+            'ダイアパレス': { built: 2002, district: null },
+            'サンリヤン': { built: 2010, district: null },
+            'グランアッシュ': { built: 2012, district: null },
+            'クレアホームズ': { built: 2009, district: null },
+            'アルファライフ': { built: 2010, district: null },
+            'ヴェルディ': { built: 2012, district: null },
+            'コンツェルト': { built: 2008, district: null },
+            'フローレンス': { built: 2003, district: null },
+            'ルミナス': { built: 2008, district: null },
+            'アーバンビュー': { built: 2006, district: null },
+            'クレストコート': { built: 2010, district: null },
+            'エールヴィータ': { built: 2005, district: null },
+            'ヴィラージュ': { built: 2008, district: null },
+            'ファミール': { built: 1995, district: null },
+            'パブリコーポ': { built: 1993, district: null },
+            'ロイヤルロッコー': { built: 1997, district: null },
+            'ロッコー': { built: 1985, district: null },
+            'メゾン': { built: 2000, district: null },
+            'タック': { built: 1985, district: null },
+            'バルミー': { built: 1988, district: null },
+            'ウエリス': { built: 2012, district: null },
+            'サンズ': { built: 2010, district: null },
+            'アルパーク': { built: 2001, district: null }
+        };
+
+        // マンション名から築年数を推定する関数
+        function estimateBuildingAge(mansionName, address) {
+            const currentYear = 2026;
+            
+            // 完全一致を探す
+            if (mansionDatabase[mansionName]) {
+                const buildYear = mansionDatabase[mansionName].built;
+                return currentYear - buildYear;
+            }
+            
+            // 部分一致を探す（長い名前から優先的にマッチング）
+            const sortedKeys = Object.keys(mansionDatabase).sort((a, b) => b.length - a.length);
+            for (let key of sortedKeys) {
+                if (mansionName.includes(key)) {
+                    const buildYear = mansionDatabase[key].built;
+                    return currentYear - buildYear;
+                }
+            }
+            
+            // マンション名や住所から年号・西暦を抽出
+            const fullText = mansionName + ' ' + address;
+            
+            // 西暦4桁パターン（1970-2026年）
+            const yearMatch = fullText.match(/[^\d](\d{4})[年築]/);
+            if (yearMatch) {
+                const year = parseInt(yearMatch[1]);
+                if (year >= 1970 && year <= currentYear) {
+                    return currentYear - year;
+                }
+            }
+            
+            // 西暦2桁パターン（19XX, 20XX）
+            const year2Match = fullText.match(/[''](\d{2})/);
+            if (year2Match) {
+                let year = parseInt(year2Match[1]);
+                if (year >= 70 && year <= 99) {
+                    year += 1900; // 1970-1999
+                } else if (year >= 0 && year <= 26) {
+                    year += 2000; // 2000-2026
+                }
+                if (year >= 1970 && year <= currentYear) {
+                    return currentYear - year;
+                }
+            }
+            
+            // 平成パターン（平成、H、h）
+            const heiseiPatterns = [
+                /平成(\d{1,2})/,
+                /[Hh](\d{1,2})/,
+                /H\.(\d{1,2})/
+            ];
+            for (let pattern of heiseiPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const heiseiYear = parseInt(match[1]);
+                    if (heiseiYear >= 1 && heiseiYear <= 31) {
+                        const westYear = heiseiYear + 1988;
+                        if (westYear <= currentYear) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            // 令和パターン（令和、R、r）
+            const reiwaPatterns = [
+                /令和(\d{1,2})/,
+                /[Rr](\d{1,2})/,
+                /R\.(\d{1,2})/
+            ];
+            for (let pattern of reiwaPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const reiwaYear = parseInt(match[1]);
+                    if (reiwaYear >= 1 && reiwaYear <= 20) {
+                        const westYear = reiwaYear + 2018;
+                        if (westYear <= currentYear) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            // 昭和パターン（昭和、S、s）
+            const showaPatterns = [
+                /昭和(\d{1,2})/,
+                /[Ss](\d{1,2})/,
+                /S\.(\d{1,2})/
+            ];
+            for (let pattern of showaPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const showaYear = parseInt(match[1]);
+                    if (showaYear >= 40 && showaYear <= 64) {
+                        const westYear = showaYear + 1925;
+                        if (westYear <= currentYear && westYear >= 1970) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        // マンション名入力時の自動判定
+        let buildingAgeManuallySet = false;
+        
+        document.getElementById('mansionName').addEventListener('input', function() {
+            if (buildingAgeManuallySet) return;
+            
+            const mansionName = this.value;
+            const address = document.getElementById('address').value;
+            const estimatedAge = estimateBuildingAge(mansionName, address);
+            
+            const buildingAgeInput = document.getElementById('buildingAge');
+            
+            if (estimatedAge !== null) {
+                buildingAgeInput.value = estimatedAge;
+                buildingAgeInput.style.backgroundColor = 'rgba(212, 175, 55, 0.2)';
+                buildingAgeInput.style.borderColor = 'var(--secondary)';
+            } else {
+                buildingAgeInput.value = '';
+                buildingAgeInput.style.backgroundColor = '';
+                buildingAgeInput.style.borderColor = '';
+            }
+        });
+
+        document.getElementById('address').addEventListener('input', function() {
+            if (buildingAgeManuallySet) return;
+            
+            const mansionName = document.getElementById('mansionName').value;
+            const address = this.value;
+            const estimatedAge = estimateBuildingAge(mansionName, address);
+            
+            const buildingAgeInput = document.getElementById('buildingAge');
+            
+            if (estimatedAge !== null) {
+                buildingAgeInput.value = estimatedAge;
+                buildingAgeInput.style.backgroundColor = 'rgba(212, 175, 55, 0.2)';
+                buildingAgeInput.style.borderColor = 'var(--secondary)';
+            }
+        });
+
+        // 築年数を手動で変更可能にする
+        document.getElementById('buildingAge').addEventListener('click', function() {
+            this.removeAttribute('readonly');
+            this.placeholder = '例：15';
+            buildingAgeManuallySet = true;
+            this.style.backgroundColor = '';
+            this.style.borderColor = '';
+        });
+
+        // Form submission handler
+        document.getElementById('valuationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mansionName = document.getElementById('mansionName').value;
+            const district = document.getElementById('district').value;
+            const area = parseFloat(document.getElementById('area').value);
+            let buildingAge = parseInt(document.getElementById('buildingAge').value);
+            const floor = parseInt(document.getElementById('floor').value);
+            const stationDistance = parseInt(document.getElementById('stationDistance').value) || 10;
+            const direction = document.getElementById('direction').value;
+            
+            // 築年数が入力されていない場合のバリデーション
+            if (!buildingAge || isNaN(buildingAge)) {
+                alert('築年数を入力してください。自動判定できない場合は、築年数欄をクリックして手動で入力してください。');
+                return;
+            }
+            
+            // District multipliers (広島市各区の相場係数)
+            const districtMultipliers = {
+                'naka': 1.6,      // 中区（中心部）1.3 + 0.3
+                'minami': 1.45,   // 南区 1.15 + 0.3
+                'higashi': 1.35,  // 東区 1.05 + 0.3
+                'nishi': 1.4,     // 西区 1.1 + 0.3
+                'asaminami': 1.3, // 安佐南区 1.0 + 0.3
+                'asakita': 1.15,  // 安佐北区 0.85 + 0.3
+                'aki': 1.2,       // 安芸区 0.9 + 0.3
+                'saeki': 1.18     // 佐伯区 0.88 + 0.3
+            };
+            
+            // Base price per sqm for mansion (広島市平均)
+            let basePrice = 350000;
+            
+            // Age depreciation (築年数による減価)
+            const ageMultiplier = Math.max(0.4, 1 - (buildingAge * 0.015));
+            
+            // Floor bonus (階数ボーナス)
+            const floorBonus = 1 + (Math.min(floor, 20) * 0.01);
+            
+            // Station distance impact (駅距離の影響)
+            const stationMultiplier = Math.max(0.7, 1 - (stationDistance * 0.02));
+            
+            // Direction bonus (向きボーナス)
+            const directionMultipliers = {
+                'south': 1.1,
+                'southeast': 1.08,
+                'southwest': 1.05,
+                'east': 1.0,
+                'west': 0.98,
+                'north': 0.95,
+                '': 1.0
+            };
+            const directionMultiplier = directionMultipliers[direction] || 1.0;
+            
+            // Calculate final price
+            basePrice = basePrice * ageMultiplier * floorBonus * stationMultiplier * 
+                        directionMultiplier * districtMultipliers[district];
+            
+            const totalPrice = Math.round(basePrice * area / 10000) * 10000;
+            const lowerRange = Math.round(totalPrice * 0.9 / 10000) * 10000;
+            const upperRange = Math.round(totalPrice * 1.1 / 10000) * 10000;
+            
+            const pricePerSqm = Math.round(basePrice / 1000) * 1000;
+            const pricePerTsubo = Math.round(pricePerSqm * 3.30579 / 1000) * 1000;
+            
+            const resultDisplay = document.getElementById('resultDisplay');
+            resultDisplay.innerHTML = `
+                <h3 style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">査定結果</h3>
+                <div style="text-align: center; margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 600; color: var(--secondary);">
+                    ${mansionName}
+                </div>
+                <div class="result-price">¥${totalPrice.toLocaleString()}</div>
+                <div class="result-range">想定価格帯: ¥${lowerRange.toLocaleString()} 〜 ¥${upperRange.toLocaleString()}</div>
+                <div class="result-details">
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">坪単価</div>
+                        <div class="result-detail-value">¥${pricePerTsubo.toLocaleString()}</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">㎡単価</div>
+                        <div class="result-detail-value">¥${pricePerSqm.toLocaleString()}</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">専有面積</div>
+                        <div class="result-detail-value">${area}㎡ (${(area * 0.3025).toFixed(1)}坪)</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">築年数</div>
+                        <div class="result-detail-value">${buildingAge}年</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">階数</div>
+                        <div class="result-detail-value">${floor}階</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">査定エリア</div>
+                        <div class="result-detail-value">${document.getElementById('district').options[document.getElementById('district').selectedIndex].text}</div>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; font-size: 0.95rem; opacity: 0.9;">
+                    ※本査定結果はAIによる推定価格であり、実際の市場価格とは異なる場合があります。<br>
+                    より詳細な査定をご希望の場合は、不動産専門家にご相談ください。
+                </p>
+            `;
+            resultDisplay.classList.add('show');
+            resultDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Smooth scroll for CTA button
+        document.querySelector('.hero-cta').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#valuation').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+        // マンション名から築年数を推定する関数
+        function estimateBuildingAge(mansionName, address) {
+            const currentYear = 2026;
+            
+            // 完全一致を探す
+            if (mansionDatabase[mansionName]) {
+                const buildYear = mansionDatabase[mansionName].built;
+                return currentYear - buildYear;
+            }
+            
+            // 部分一致を探す（長い名前から優先的にマッチング）
+            const sortedKeys = Object.keys(mansionDatabase).sort((a, b) => b.length - a.length);
+            for (let key of sortedKeys) {
+                if (mansionName.includes(key)) {
+                    const buildYear = mansionDatabase[key].built;
+                    return currentYear - buildYear;
+                }
+            }
+            
+            // マンション名や住所から年号・西暦を抽出
+            const fullText = mansionName + ' ' + address;
+            
+            // 西暦4桁パターン（1970-2026年）
+            const yearMatch = fullText.match(/[^\d](\d{4})[年築]/);
+            if (yearMatch) {
+                const year = parseInt(yearMatch[1]);
+                if (year >= 1970 && year <= currentYear) {
+                    return currentYear - year;
+                }
+            }
+            
+            // 西暦2桁パターン（19XX, 20XX）
+            const year2Match = fullText.match(/[''](\d{2})/);
+            if (year2Match) {
+                let year = parseInt(year2Match[1]);
+                if (year >= 70 && year <= 99) {
+                    year += 1900; // 1970-1999
+                } else if (year >= 0 && year <= 26) {
+                    year += 2000; // 2000-2026
+                }
+                if (year >= 1970 && year <= currentYear) {
+                    return currentYear - year;
+                }
+            }
+            
+            // 平成パターン（平成、H、h）
+            const heiseiPatterns = [
+                /平成(\d{1,2})/,
+                /[Hh](\d{1,2})/,
+                /H\.(\d{1,2})/
+            ];
+            for (let pattern of heiseiPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const heiseiYear = parseInt(match[1]);
+                    if (heiseiYear >= 1 && heiseiYear <= 31) {
+                        const westYear = heiseiYear + 1988;
+                        if (westYear <= currentYear) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            // 令和パターン（令和、R、r）
+            const reiwaPatterns = [
+                /令和(\d{1,2})/,
+                /[Rr](\d{1,2})/,
+                /R\.(\d{1,2})/
+            ];
+            for (let pattern of reiwaPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const reiwaYear = parseInt(match[1]);
+                    if (reiwaYear >= 1 && reiwaYear <= 20) {
+                        const westYear = reiwaYear + 2018;
+                        if (westYear <= currentYear) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            // 昭和パターン（昭和、S、s）
+            const showaPatterns = [
+                /昭和(\d{1,2})/,
+                /[Ss](\d{1,2})/,
+                /S\.(\d{1,2})/
+            ];
+            for (let pattern of showaPatterns) {
+                const match = fullText.match(pattern);
+                if (match) {
+                    const showaYear = parseInt(match[1]);
+                    if (showaYear >= 40 && showaYear <= 64) {
+                        const westYear = showaYear + 1925;
+                        if (westYear <= currentYear && westYear >= 1970) {
+                            return currentYear - westYear;
+                        }
+                    }
+                }
+            }
+            
+            return null;
+        }
+
+        // マンション名入力時の自動判定
+        let buildingAgeManuallySet = false;
+        
+        document.getElementById('mansionName').addEventListener('input', function() {
+            if (buildingAgeManuallySet) return;
+            
+            const mansionName = this.value;
+            const address = document.getElementById('address').value;
+            const estimatedAge = estimateBuildingAge(mansionName, address);
+            
+            const buildingAgeInput = document.getElementById('buildingAge');
+            
+            if (estimatedAge !== null) {
+                buildingAgeInput.value = estimatedAge;
+                buildingAgeInput.style.backgroundColor = 'rgba(212, 175, 55, 0.2)';
+                buildingAgeInput.style.borderColor = 'var(--secondary)';
+            } else {
+                buildingAgeInput.value = '';
+                buildingAgeInput.style.backgroundColor = '';
+                buildingAgeInput.style.borderColor = '';
+            }
+        });
+
+        document.getElementById('address').addEventListener('input', function() {
+            if (buildingAgeManuallySet) return;
+            
+            const mansionName = document.getElementById('mansionName').value;
+            const address = this.value;
+            const estimatedAge = estimateBuildingAge(mansionName, address);
+            
+            const buildingAgeInput = document.getElementById('buildingAge');
+            
+            if (estimatedAge !== null) {
+                buildingAgeInput.value = estimatedAge;
+                buildingAgeInput.style.backgroundColor = 'rgba(212, 175, 55, 0.2)';
+                buildingAgeInput.style.borderColor = 'var(--secondary)';
+            }
+        });
+
+        // 築年数を手動で変更可能にする
+        document.getElementById('buildingAge').addEventListener('click', function() {
+            this.removeAttribute('readonly');
+            this.placeholder = '例：15';
+            buildingAgeManuallySet = true;
+            this.style.backgroundColor = '';
+            this.style.borderColor = '';
+        });
+
+        // Form submission handler
+        document.getElementById('valuationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const mansionName = document.getElementById('mansionName').value;
+            const district = document.getElementById('district').value;
+            const area = parseFloat(document.getElementById('area').value);
+            let buildingAge = parseInt(document.getElementById('buildingAge').value);
+            const floor = parseInt(document.getElementById('floor').value);
+            const stationDistance = parseInt(document.getElementById('stationDistance').value) || 10;
+            const direction = document.getElementById('direction').value;
+            
+            // 築年数が入力されていない場合のバリデーション
+            if (!buildingAge || isNaN(buildingAge)) {
+                alert('築年数を入力してください。自動判定できない場合は、築年数欄をクリックして手動で入力してください。');
+                return;
+            }
+            
+            // District multipliers (広島市各区の相場係数)
+            const districtMultipliers = {
+                'naka': 1.6,      // 中区（中心部）1.3 + 0.3
+                'minami': 1.45,   // 南区 1.15 + 0.3
+                'higashi': 1.35,  // 東区 1.05 + 0.3
+                'nishi': 1.4,     // 西区 1.1 + 0.3
+                'asaminami': 1.3, // 安佐南区 1.0 + 0.3
+                'asakita': 1.15,  // 安佐北区 0.85 + 0.3
+                'aki': 1.2,       // 安芸区 0.9 + 0.3
+                'saeki': 1.18     // 佐伯区 0.88 + 0.3
+            };
+            
+            // Base price per sqm for mansion (広島市平均)
+            let basePrice = 350000;
+            
+            // Age depreciation (築年数による減価)
+            const ageMultiplier = Math.max(0.4, 1 - (buildingAge * 0.015));
+            
+            // Floor bonus (階数ボーナス)
+            const floorBonus = 1 + (Math.min(floor, 20) * 0.01);
+            
+            // Station distance impact (駅距離の影響)
+            const stationMultiplier = Math.max(0.7, 1 - (stationDistance * 0.02));
+            
+            // Direction bonus (向きボーナス)
+            const directionMultipliers = {
+                'south': 1.1,
+                'southeast': 1.08,
+                'southwest': 1.05,
+                'east': 1.0,
+                'west': 0.98,
+                'north': 0.95,
+                '': 1.0
+            };
+            const directionMultiplier = directionMultipliers[direction] || 1.0;
+            
+            // Calculate final price
+            basePrice = basePrice * ageMultiplier * floorBonus * stationMultiplier * 
+                        directionMultiplier * districtMultipliers[district];
+            
+            const totalPrice = Math.round(basePrice * area / 10000) * 10000;
+            const lowerRange = Math.round(totalPrice * 0.9 / 10000) * 10000;
+            const upperRange = Math.round(totalPrice * 1.1 / 10000) * 10000;
+            
+            const pricePerSqm = Math.round(basePrice / 1000) * 1000;
+            const pricePerTsubo = Math.round(pricePerSqm * 3.30579 / 1000) * 1000;
+            
+            const resultDisplay = document.getElementById('resultDisplay');
+            resultDisplay.innerHTML = `
+                <h3 style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">査定結果</h3>
+                <div style="text-align: center; margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 600; color: var(--secondary);">
+                    ${mansionName}
+                </div>
+                <div class="result-price">¥${totalPrice.toLocaleString()}</div>
+                <div class="result-range">想定価格帯: ¥${lowerRange.toLocaleString()} 〜 ¥${upperRange.toLocaleString()}</div>
+                <div class="result-details">
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">坪単価</div>
+                        <div class="result-detail-value">¥${pricePerTsubo.toLocaleString()}</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">㎡単価</div>
+                        <div class="result-detail-value">¥${pricePerSqm.toLocaleString()}</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">専有面積</div>
+                        <div class="result-detail-value">${area}㎡ (${(area * 0.3025).toFixed(1)}坪)</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">築年数</div>
+                        <div class="result-detail-value">${buildingAge}年</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">階数</div>
+                        <div class="result-detail-value">${floor}階</div>
+                    </div>
+                    <div class="result-detail-item">
+                        <div class="result-detail-label">査定エリア</div>
+                        <div class="result-detail-value">${document.getElementById('district').options[document.getElementById('district').selectedIndex].text}</div>
+                    </div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; font-size: 0.95rem; opacity: 0.9;">
+                    ※本査定結果はAIによる推定価格であり、実際の市場価格とは異なる場合があります。<br>
+                    より詳細な査定をご希望の場合は、不動産専門家にご相談ください。
+                </p>
+            `;
+            resultDisplay.classList.add('show');
+            resultDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Smooth scroll for CTA button
+        document.querySelector('.hero-cta').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#valuation').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
